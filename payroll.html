@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+  <head>
+    <title>SAYAMAN_Website</title>
+    <link rel="stylesheet" href="styles/frontPage.css">
+    <link rel="stylesheet" href="styles/payroll.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+  </head>
+
+  <body>
+    <div class="navBar">
+      <div class="home"><a href="index.html" class="homeLink">Von Najib Sayaman</a></div>
+      <div>
+        <ul class="pages">
+          <li><a href="n-Numbers.html">N-Numbers</a></li>
+          <li><a href="conversion.html">Conversion</a></li>
+          <li><a href="incomeTaxCalculator.html">Income Tax Calculator</a></li>
+          <li><a href="payroll.html">Simple Payroll</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="titleContainer">
+      <h1>Simple Payroll</h1>
+    </div>
+    <div class="tableContainer">
+      <div class="left-Container">
+        <div class="inputContainer">
+          <div class="inputName">
+            <label for=".js-inputName">Employee Name</label>
+            <input class="js-inputName" placeholder="Name of Employee" id="js-inputName" type="text">
+          </div>
+
+          <div class="daysWorked">
+            <label for=".js-inputDaysWorked">Days Worked</label>
+            <input class="js-inputDaysWorked" placeholder="Amount of days" id="js-inputDaysWorked" type="number">
+          </div>
+
+          <div class="dailyRate">
+            <label for=".js-inputDailyRate">Daily Rate</label>
+            <input class="js-inputDailyRate" placeholder="Amount" id="js-inputDailyRate" type="number">
+          </div>
+
+          <div class="deductionAmount">
+            <label for=".js-inputDeduction">Deduction Amount</label>
+            <input class="js-inputDeduction" placeholder="Amount" id="js-inputDeduction" type="number">
+          </div>
+
+          <div class="addOption">
+            <button class="js-addEmployee" onclick="addEmployee()">Add Employee</button>
+          </div>
+
+          <div class="delContainer">
+            <div class="numberOption">
+              <label for=".js-numEmployee">Delete Employee No. :</label>
+              <input class="js-numEmployee" placeholder="Employee No." id="js-inputDelete" type="number">
+              <button class="js-numDelEmployee" onclick="delEmployee()">Delete</button>
+            </div>
+
+            <div class="delAll">
+              <button class="js-delAll" onclick="delAllEmployee()">Delete All Employee</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="details">
+
+      </div>
+    </div>
+
+    <dialog id="js-deleteConfirm">
+      <form method="dialog">
+        <h3 id="deleteConfirm">Confirm Deletion?</h3>
+        <button id="deleteConfirmButton" value="confirm">Confirm</button>
+        <button id="deleteCancelButton" value="cancel">Cancel</button>
+      </form>
+    </dialog>
+    <dialog id="js-deleteSure">
+      <form method="dialog">
+        <h3 id="deleteSure">Are you sure?</h3>
+        <button id="deleteYesButton" value="yes">Yes</button>
+        <button id="deleteNoButtn" value="no">No</button>
+      </form>
+    </dialog>
+    
+    <script src="js/payroll.js"> </script>
+  </body>
+
+
+</html>

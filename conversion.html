@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+  <head>
+    <title>SAYAMAN_Website</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles/frontPage.css">
+    <link rel="stylesheet" href="styles/conversion.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+    
+  </head>
+
+  <body>
+    <div class="navBar">
+      <div class="home"><a href="index.html" class="homeLink">Von Najib Sayaman</a></div>
+      <div>
+        <ul class="pages">
+          <li><a href="n-Numbers.html">N-Numbers</a></li>
+          <li><a href="conversion.html">Conversion</a></li>
+          <li><a href="incomeTaxCalculator.html">Income Tax Calculator</a></li>
+          <li><a href="payroll.html">Simple Payroll</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="titlePage">
+      <h1>Conversion of Numbers</h1>
+    </div>
+
+    <div class="inputContainer">
+
+      <label for="js-conversionSelect" class="js-labelSelect">Select which operation</label>
+        <select class="js-selectScreen" id="js-selectScreen" name="js-selectScreen">
+            <option value="celToFah">Celcius into Fahrenheit</option>
+            <option value="fahToCel">Fahrenheit into Celcius</option>
+            <option value="metToFeet">Meters to Feet</option>
+            <option value="feetToMet">Feet to Meters</option>
+            <option value="cmToInch">Centimetes to Inch</option>
+            <option value="inchToCm">Inch to Centimeters</option>
+            <option value="kmToMil">Kilometers to Miles</option>  
+            <option value="milToKm">Miles to Kilometeres</option>
+        </select>
+        <input placeholder="Enter Value" class="js-conversionInput" type="number" id="js-conversionInput" onkeydown="conversionKeyDown(event)" onkeyup="conversion()">
+        <button id="conCalculate" onclick="conversion()">Calculate</button>
+        <button id="conClear" onclick="clearConversion()">Clear</button>
+        <p id="js-conversionResult" class="js-conversionResult"></p>
+    </div>
+
+    <script src="js/conversion.js"></script>
+  </body>
+
+
+</html>

@@ -1,0 +1,174 @@
+:root {
+  --gradient-shadow: linear-gradient(
+    90deg,
+    #fb0094,
+    #0000ff,
+    #00ff00,
+    #ffff00,
+    #ff0000,
+    #fb0094,
+    #0000ff,
+    #00ff00,
+    #ffff00,
+    #ff0000
+  );
+}
+
+body {
+  background: linear-gradient(-45deg, #181717, #181818, #222222, black);
+  background-size: 400% 400%;
+  animation: gradient 30s ease infinite;
+  height: 900px;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-optical-sizing: auto;
+  font-family: "Cabin", sans-serif;
+  font-style: normal;
+  font-variation-settings:
+    "wdth" 200;
+}
+
+@keyframes gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.navBar {
+  position: fixed;
+  width: 100%;
+  padding: 10px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 70px;
+  background: linear-gradient(0deg, #000, #262626);
+  color: white;
+  box-sizing: border-box;
+  overflow: visible;
+  position: relative;
+  z-index: 100px;
+}
+
+.navBar::before,
+.navBar::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  width: calc(100% + 4px);
+  height: calc(100% + 4px);
+  background: var(--gradient-shadow);
+  background-size: 400%;
+  z-index: -1;
+  animation: animate 100s linear infinite;
+}
+
+.navBar::after {
+  filter: blur(20px);
+}
+
+.home {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.pages {
+  display: flex;
+  list-style-type: none;
+  gap: 25px;
+}
+
+.pages li a {
+  color: white;
+  text-decoration: none;
+  font-size: 15px;
+  transition: 0.2s;
+}
+
+.pages li a:hover {
+  text-shadow: 0 0 10px white;
+}
+
+.taxContainer {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.taxContainer label {
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+input.js-amountInput {
+  width: 300px;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  background: #111;
+  color: #fff;
+  font-size: 16px;
+  box-shadow: inset 0 0 5px #000;
+  margin-right: 10px;
+}
+
+button.js-calcTax {
+  padding: 10px 20px;
+  border-radius: 10px;
+  border: 2px solid #444;
+  background: #111;
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button.js-calcTax:hover {
+  transform: scale(1.05);
+  border-color: white;
+  text-shadow: 0 0 8px #fff;
+}
+
+.taxResultContainer {
+  margin-top: 20px;
+  width: 90%;
+  max-width: 350px;
+  padding: 20px;
+  background: linear-gradient(0deg, #000, #262626);
+  border-radius: 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.taxResultContainer::before,
+.taxResultContainer::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  width: calc(100% + 4px);
+  height: calc(100% + 4px);
+  background: var(--gradient-shadow);
+  background-size: 400%;
+  z-index: -1;
+  animation: animate 50s linear infinite;
+  border-radius: 15px;
+}
+
+.taxResultContainer::after { filter: blur(18px); }
+
+.taxResult {
+  font-size: 20px;
+  font-weight: bold;
+  color: #ffffff;
+  text-shadow: 0 0 0px #ffffff;
+}

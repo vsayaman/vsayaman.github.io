@@ -1,0 +1,313 @@
+:root {
+  --gradient-shadow: linear-gradient(
+    90deg,
+    #fb0094,
+    #0000ff,
+    #00ff00,
+    #ffff00,
+    #ff0000,
+    #fb0094,
+    #0000ff,
+    #00ff00,
+    #ffff00,
+    #ff0000
+  );
+}
+
+
+body {
+  background: linear-gradient(-45deg, #181717, #181818, #222222, black);
+  background-size: 400% 400%;
+  animation: gradient 30s ease infinite;
+  height: 900px;
+  font-family: "Open Sans", sans-serif;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-optical-sizing: auto;
+  font-family: "Cabin", sans-serif;
+  font-style: normal;
+  font-variation-settings:
+    "wdth" 200;
+}
+
+@keyframes gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.navBar {
+  position: fixed;
+  width: 100%;
+  padding: 10px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 80px;
+  transition: height 0.3s ease, padding 0.3s ease;
+  background: linear-gradient(0deg, #000, #262626);
+  color: white;
+  box-sizing: border-box;
+  position: relative;
+  overflow: visible;
+}
+
+.navBar::before,
+.navBar::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  width: calc(100% + 4px);
+  height: calc(100% + 4px);
+  background: var(--gradient-shadow);
+  background-size: 400%;
+  z-index: -1;
+  animation: animate 70s linear infinite;
+}
+
+.navBar::after { 
+  filter: blur(20px); 
+}
+
+.navBar:not(:hover) {
+  height: 40px;
+  padding: 3px 20px;
+}
+
+.home a {
+  text-decoration: none;
+  font-size: 24px;
+  color: white;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.pages {
+  display: flex;
+  list-style-type: none;
+  gap: 25px;
+}
+
+.pages li a {
+  color: white;
+  text-decoration: none;
+  font-size: 15px;
+  transition: 0.2s;
+}
+
+.pages li a:hover {
+  text-shadow: 0 0 10px white;
+}
+
+.titleContainer {
+  margin-top: 40px;
+  text-align: center;
+}
+
+.titleContainer h1 {
+  font-size: 40px;
+  font-weight: bold;
+}
+
+.tableContainer {
+  margin-top: 40px;
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.left-Container {
+  background: linear-gradient(0deg, #000, #262626);
+  padding: 40px;
+  width: 350px;
+  border-radius: 15px;
+  position: relative;
+  margin-left: 5px;
+}
+
+.left-Container::before,
+.left-Container::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  width: calc(100% + 4px);
+  height: calc(100% + 4px);
+  background: var(--gradient-shadow);
+  background-size: 400%;
+  z-index: -1;
+  border-radius: 15px;
+  animation: animate 50s linear infinite;
+}
+
+.left-Container::after { 
+  filter: blur(18px); 
+}
+
+.inputContainer label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 3px;
+  margin-left: -12px;
+}
+
+.inputContainer input {
+  width: 100%;
+  padding: 15px;
+  background: #111;
+  border: none;
+  border-radius: 8px;
+  outline: none;
+  color: white;
+  font-size: 1rem;
+  margin-bottom: 15px;
+  margin-left: -15px;
+  box-shadow: inset 0 0 5px black;
+}
+
+.addOption button {
+  width: 100%;
+  padding: 10px;
+  font-weight: bold;
+  border-radius: 10px;
+  background: #111;
+  border: 2px solid #444;
+  color: white;
+  cursor: pointer;
+  transition: 0.2s;
+  margin-bottom: 15px;
+}
+
+.addOption button:hover {
+  transform: scale(1.05);
+  border-color: white;
+}
+
+.delContainer {
+  background: linear-gradient(0deg, #000, #262626);
+  padding: 30px;
+  width: 310px;
+  border-radius: 15px;
+  position: relative;
+  margin-left: -12px;
+}
+
+.delContainer::before,
+.delContainer::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  width: calc(100% + 4px);
+  height: calc(100% + 4px);
+  background: var(--gradient-shadow);
+  background-size: 400%;
+  z-index: -1;
+  border-radius: 15px;
+  animation: animate 50s linear infinite;
+}
+
+.delContainer::after { 
+  filter: blur(18px); 
+}
+
+.numberOption label {
+  font-weight: bold;
+}
+
+.numberOption input {
+  width: 100%;
+  padding: 10px;
+  background: #111;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  margin: 10px 0;
+  box-shadow: inset 0 0 5px black;
+  margin-left: -17px;
+}
+
+.numberOption button,
+.delAll button {
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  border: 2px solid #444;
+  background: #111;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+  margin-top: 7px;
+}
+
+.numberOption button:hover,
+.delAll button:hover {
+  transform: scale(1.05);
+  border-color: white;
+}
+
+.details {
+  background: linear-gradient(0deg, #000, #262626);
+  padding: 25px;
+  width: 800px;
+  min-height: 300px;
+  border-radius: 15px;
+  color: #fff;
+  position: relative;
+  overflow-y: auto;
+}
+
+.details::before,
+.details::after {
+  content: "";
+  top: -2px;
+  left: -2px;
+  width: calc(100% + 4px);
+  height: calc(100% + 4px);
+  background: var(--gradient-shadow);
+  background-size: 400%;
+  z-index: -1;
+  border-radius: 15px;
+  animation: animate 50s linear infinite;
+}
+
+.details::after { 
+  filter: blur(18px); 
+}
+
+dialog {
+  background: #111;
+  color: white;
+  border: none;
+  border-radius: 15px;
+  padding: 20px;
+  text-align: center;
+}
+
+dialog button {
+  padding: 8px 15px;
+  margin: 10px;
+  border: 2px solid #444;
+  background: #000;
+  color: white;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+dialog button:hover {
+  transform: scale(1.05);
+  border-color: white;
+}
+
+@keyframes animate {
+  0% { background-position: 0 0; }
+  50% { background-position: 300% 0; }
+  100% { background-position: 0 0; }
+}
+
